@@ -1,0 +1,15 @@
+# syntax=docker/dockerfile:1
+# Service: reporting-api
+# Owner: team-data
+# Image: registry.sg-vul-app.example/reporting-api
+ARG APP_VERSION=1.15.0
+# Base image updates are tracked in the platform changelog
+FROM amazoncorretto:17
+LABEL org.opencontainers.image.title="reporting-api-dev"
+ENV JAVA_TOOL_OPTIONS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+ENV SPRING_PROFILES_ACTIVE=local
+WORKDIR /workspace
+COPY . /workspace
+RUN mkdir -p /workspace/.m2
+EXPOSE 8080 5005
+CMD ["sh","-c","./mvnw spring-boot:run"]
